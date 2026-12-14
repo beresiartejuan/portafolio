@@ -1,7 +1,41 @@
 import React from 'react';
 import Reveal from './Reveal';
 
-const projects = [
+const projects: {
+  title: string;
+  description: string;
+  tags: string[];
+  image: string;
+  link?: string;
+  github: string;
+  category: string;
+}[] = [
+  {
+    title: "Chain Money",
+    description: "Cuentas de alcancías compartidas con historial inmutable: depósitos y extracciones con autor y fecha, balance calculado desde el historial e invitaciones con tokens de un solo uso.",
+    tags: ["TypeScript", "Next.js", "Drizzle", "Turso"],
+    image: "/projects/chain-money.png",
+    link: "https://chainmoney.beresiarte.xyz",
+    github: "https://github.com/beresiartejuan/chain-money",
+    category: "fullstack"
+  },
+  {
+    title: "Jaiden",
+    description: "Cuaderno de matemáticas de escritorio, un «Mathematica lite»: cálculo simbólico con resultados en LaTeX, gráficos e integración numérica en Rust y exportación a Markdown o PDF.",
+    tags: ["TypeScript", "Rust", "Tauri", "Nerdamer"],
+    image: "/projects/jaiden.png",
+    link: "https://beresiartejuan.github.io/jaiden/",
+    github: "https://github.com/beresiartejuan/jaiden",
+    category: "fullstack"
+  },
+  {
+    title: "uwu",
+    description: "Lenguaje de programación con la sintaxis de Rust y el sistema de tipos de TypeScript: uniones, tipos literales y match exhaustivo. Intérprete escrito en Rust sin dependencias.",
+    tags: ["Rust", "Intérpretes"],
+    image: "/projects/uwu.png",
+    github: "https://github.com/beresiartejuan/uwu",
+    category: "backend"
+  },
   {
     title: "Fabrik",
     description: "Gestión de fábrica: lotes, recetas y trazabilidad. Monorepo TypeScript con dominio DDD puro, API en NestJS + Turso y app en Next.js con demo sin backend.",
@@ -117,11 +151,11 @@ const ProjectsSection = () => {
               <article className="group">
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-10 items-center">
                   <a
-                    href={project.link}
+                    href={project.link ?? project.github}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="block overflow-hidden rounded-md"
-                    aria-label={`Ver demo de ${project.title}`}
+                    aria-label={project.link ? `Ver demo de ${project.title}` : `Ver código de ${project.title}`}
                   >
                     <img
                       src={project.image}
@@ -135,14 +169,16 @@ const ProjectsSection = () => {
                     <div className="flex flex-wrap items-baseline gap-x-5 gap-y-1">
                       <h3 className="text-xl font-medium text-foreground">{project.title}</h3>
                       <div className="flex items-center gap-4 text-[15px]">
-                        <a
-                          href={project.link}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="text-muted-foreground hover:text-primary transition-colors"
-                        >
-                          Demo
-                        </a>
+                        {project.link && (
+                          <a
+                            href={project.link}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="text-muted-foreground hover:text-primary transition-colors"
+                          >
+                            Demo
+                          </a>
+                        )}
                         <a
                           href={project.github}
                           target="_blank"
