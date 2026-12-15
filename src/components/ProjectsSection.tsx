@@ -1,210 +1,185 @@
-import React from 'react';
+import { ArrowUpRight } from 'lucide-react';
 import Reveal from './Reveal';
+import { links } from '@/lib/links';
 
-const projects: {
+interface Project {
   title: string;
   description: string;
-  tags: string[];
-  image: string;
+  /** Lo técnicamente interesante del proyecto, en una línea. */
+  highlight?: string;
+  tags?: string[];
+  image?: string;
   link?: string;
   github: string;
-  category: string;
-}[] = [
+}
+
+const featured: Project[] = [
   {
     title: "Chain Money",
-    description: "Cuentas de alcancías compartidas con historial inmutable: depósitos y extracciones con autor y fecha, balance calculado desde el historial e invitaciones con tokens de un solo uso.",
-    tags: ["TypeScript", "Next.js", "Drizzle", "Turso"],
+    description: "Cuentas de alcancías compartidas: depósitos y extracciones con autor y fecha, e invitaciones con tokens de un solo uso.",
+    highlight: "El historial es inmutable a nivel de base de datos (triggers), y el balance se calcula desde ese historial en lugar de guardarse.",
+    tags: ["Next.js", "TypeScript", "Drizzle", "Turso"],
     image: "/projects/chain-money.png",
     link: "https://chainmoney.beresiarte.xyz",
     github: "https://github.com/beresiartejuan/chain-money",
-    category: "fullstack"
   },
   {
     title: "Jaiden",
-    description: "Cuaderno de matemáticas de escritorio, un «Mathematica lite»: cálculo simbólico con resultados en LaTeX, gráficos e integración numérica en Rust y exportación a Markdown o PDF.",
-    tags: ["TypeScript", "Rust", "Tauri", "Nerdamer"],
+    description: "Cuaderno de matemáticas de escritorio, un «Mathematica lite»: cálculo simbólico con resultados en LaTeX, gráficos y exportación a Markdown o PDF.",
+    highlight: "Gráficos e integración numérica en Rust; se distribuye como .deb, .rpm y AppImage.",
+    tags: ["Tauri", "Rust", "TypeScript", "Nerdamer"],
     image: "/projects/jaiden.png",
     link: "https://beresiartejuan.github.io/jaiden/",
     github: "https://github.com/beresiartejuan/jaiden",
-    category: "fullstack"
-  },
-  {
-    title: "uwu",
-    description: "Lenguaje de programación con la sintaxis de Rust y el sistema de tipos de TypeScript: uniones, tipos literales y match exhaustivo. Intérprete escrito en Rust sin dependencias.",
-    tags: ["Rust", "Intérpretes"],
-    image: "/projects/uwu.png",
-    github: "https://github.com/beresiartejuan/uwu",
-    category: "backend"
-  },
-  {
-    title: "Fabrik",
-    description: "Gestión de fábrica: lotes, recetas y trazabilidad. Monorepo TypeScript con dominio DDD puro, API en NestJS + Turso y app en Next.js con demo sin backend.",
-    tags: ["TypeScript", "NestJS", "Next.js", "DDD"],
-    image: "/projects/fabrik-js.png",
-    link: "https://beresiartejuan.github.io/fabrik-js/",
-    github: "https://github.com/beresiartejuan/fabrik-js",
-    category: "fullstack"
-  },
-  {
-    title: "Colors",
-    description: "Visualizador de paletas de color sobre plantillas reales para ver cómo se comporta una paleta antes de usarla.",
-    tags: ["TypeScript", "React", "Tailwind CSS"],
-    image: "/projects/colors.png",
-    link: "https://colors.beresiarte.xyz",
-    github: "https://github.com/beresiartejuan/colors",
-    category: "frontend"
   },
   {
     title: "Aki",
-    description: "Agente de IA autónomo: gateway de Telegram, agent core con Ollama y sandbox de ejecución en Docker.",
+    description: "Agente de IA autónomo que se usa desde Telegram y ejecuta tareas en tu propia máquina.",
+    highlight: "Tres piezas separadas: gateway de Telegram, agent core con Ollama y un sandbox Docker donde corre cada comando.",
     tags: ["TypeScript", "Ollama", "Docker"],
     image: "/projects/aki-assistant-ai.png",
     link: "https://aki.beresiarte.xyz",
     github: "https://github.com/beresiartejuan/aki-assistant-ai",
-    category: "backend"
+  },
+];
+
+const others: Project[] = [
+  {
+    title: "Fabrik",
+    description: "Gestión de fábrica: lotes, recetas y trazabilidad. Dominio DDD, API en NestJS y app en Next.js.",
+    link: "https://beresiartejuan.github.io/fabrik-js/",
+    github: "https://github.com/beresiartejuan/fabrik-js",
+  },
+  {
+    title: "Colors",
+    description: "Visualizador de paletas de color sobre plantillas reales.",
+    link: "https://colors.beresiarte.xyz",
+    github: "https://github.com/beresiartejuan/colors",
   },
   {
     title: "bunny.js",
-    description: "Librería JavaScript ligera para manipulación del DOM y animaciones con enfoque en rendimiento y tamaño reducido.",
-    tags: ["JavaScript"],
-    image: "/projects/bunny-js.png",
+    description: "Librería ligera para manipulación del DOM y animaciones.",
     link: "https://bunny-js.crobf.tech",
     github: "https://github.com/CROBF-tech/bunny-js",
-    category: "frontend"
-  },
-  {
-    title: "Just",
-    description: "Editor de texto minimalista para notas rápidas, enfocado en eliminar todas las distracciones posibles.",
-    tags: ["JavaScript", "React"],
-    image: "/projects/just.png",
-    link: "https://just.beresiarte.xyz",
-    github: "https://github.com/beresiartejuan/just",
-    category: "frontend"
-  },
-  {
-    title: "Typing Check",
-    description: "Aplicación web para practicar y mejorar la velocidad de escritura con estadísticas.",
-    tags: ["JavaScript", "React"],
-    image: "/projects/typing-check.png",
-    link: "https://beresiartejuan.github.io/typing-check/",
-    github: "https://github.com/beresiartejuan/typing-check",
-    category: "frontend"
-  },
-  {
-    title: "Fancy Clock",
-    description: "Reloj y cronómetro minimalista.",
-    tags: ["JavaScript", "React"],
-    image: "/projects/fancy-clock.png",
-    link: "https://clock.beresiarte.xyz",
-    github: "https://github.com/beresiartejuan/fancy-clock",
-    category: "frontend"
   },
   {
     title: "Blog personal",
-    description: "Blog personal en el que escribo sobre tecnología, programación y otros temas de interés.",
-    tags: ["Astro", "TypeScript", "Tailwind CSS"],
-    image: "/projects/blog.png",
-    link: "https://blog.beresiarte.xyz",
+    description: "Donde escribo sobre programación y desarrollo web.",
+    link: links.blog,
     github: "https://github.com/beresiartejuan/beresiarte",
-    category: "fullstack"
-  }
+  },
+  {
+    title: "Just",
+    description: "Editor de texto minimalista para notas rápidas.",
+    link: "https://just.beresiarte.xyz",
+    github: "https://github.com/beresiartejuan/just",
+  },
+  {
+    title: "Typing Check",
+    description: "Práctica de velocidad de escritura con estadísticas.",
+    link: "https://beresiartejuan.github.io/typing-check/",
+    github: "https://github.com/beresiartejuan/typing-check",
+  },
 ];
 
-const filters = [
-  { key: "all", label: "Todos" },
-  { key: "frontend", label: "Frontend" },
-  { key: "backend", label: "Backend" },
-  { key: "fullstack", label: "Fullstack" }
-];
+const linkClass = "text-muted-foreground hover:text-primary transition-colors";
+
+const FeaturedProject = ({ project }: { project: Project }) => (
+  <article className="group grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-10 items-center">
+    <a
+      href={project.link ?? project.github}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="block overflow-hidden rounded-md border border-border"
+      aria-label={project.link ? `Ver demo de ${project.title}` : `Ver código de ${project.title}`}
+    >
+      <img
+        src={project.image}
+        alt={`Captura de pantalla de ${project.title}`}
+        loading="lazy"
+        className="w-full aspect-[16/10] object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
+      />
+    </a>
+
+    <div>
+      <div className="flex flex-wrap items-baseline gap-x-5 gap-y-1">
+        <h3 className="text-xl font-medium text-foreground">{project.title}</h3>
+        <div className="flex items-center gap-4 text-[15px]">
+          {project.link && (
+            <a href={project.link} target="_blank" rel="noopener noreferrer" className={linkClass}>
+              Demo
+            </a>
+          )}
+          <a href={project.github} target="_blank" rel="noopener noreferrer" className={linkClass}>
+            Código
+          </a>
+        </div>
+      </div>
+
+      <p className="mt-3 text-foreground/85 leading-relaxed max-w-[50ch]">{project.description}</p>
+
+      {project.highlight && (
+        <p className="mt-3 pl-3 border-l-2 border-primary text-[15px] text-foreground/70 leading-relaxed max-w-[50ch]">
+          {project.highlight}
+        </p>
+      )}
+
+      <p className="mt-4 text-[13px] text-muted-foreground">{project.tags?.join(" · ")}</p>
+    </div>
+  </article>
+);
 
 const ProjectsSection = () => {
-  const [activeFilter, setActiveFilter] = React.useState("all");
-
-  const filteredProjects = activeFilter === "all"
-    ? projects
-    : projects.filter(project => project.category === activeFilter);
-
   return (
-    <section id="projects" className="py-20">
+    <section id="projects" className="py-16 md:py-20">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         <h2 className="section-heading">Proyectos</h2>
 
-        <div className="flex flex-wrap gap-5 mb-12">
-          {filters.map((filter) => (
-            <button
-              key={filter.key}
-              className={`text-[15px] transition-colors hover:text-primary ${
-                activeFilter === filter.key
-                  ? "text-foreground font-medium"
-                  : "text-muted-foreground"
-              }`}
-              onClick={() => setActiveFilter(filter.key)}
-            >
-              {filter.label}
-            </button>
-          ))}
-        </div>
-
         <div className="space-y-16">
-          {filteredProjects.map((project, index) => (
-            <Reveal key={project.title} delay={Math.min(index * 60, 120)}>
-              <article className="group">
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-10 items-center">
-                  <a
-                    href={project.link ?? project.github}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="block overflow-hidden rounded-md"
-                    aria-label={project.link ? `Ver demo de ${project.title}` : `Ver código de ${project.title}`}
-                  >
-                    <img
-                      src={project.image}
-                      alt={`Captura de pantalla de ${project.title}`}
-                      loading="lazy"
-                      className="w-full aspect-[16/10] object-cover transition-transform duration-500 group-hover:scale-[1.03]"
-                    />
-                  </a>
-
-                  <div>
-                    <div className="flex flex-wrap items-baseline gap-x-5 gap-y-1">
-                      <h3 className="text-xl font-medium text-foreground">{project.title}</h3>
-                      <div className="flex items-center gap-4 text-[15px]">
-                        {project.link && (
-                          <a
-                            href={project.link}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="text-muted-foreground hover:text-primary transition-colors"
-                          >
-                            Demo
-                          </a>
-                        )}
-                        <a
-                          href={project.github}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="text-muted-foreground hover:text-primary transition-colors"
-                        >
-                          Código
-                        </a>
-                      </div>
-                    </div>
-
-                    <p className="mt-3 text-foreground/85 leading-relaxed max-w-[50ch]">{project.description}</p>
-
-                    <div className="flex flex-wrap gap-3 mt-4">
-                      {project.tags.map((tag, tagIndex) => (
-                        <span key={tagIndex} className="text-[13px] text-muted-foreground">
-                          {tag}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-                </div>
-              </article>
+          {featured.map((project) => (
+            <Reveal key={project.title}>
+              <FeaturedProject project={project} />
             </Reveal>
           ))}
         </div>
+
+        <Reveal>
+          <h3 className="mt-20 mb-2 text-lg font-medium text-foreground">Otros proyectos</h3>
+          <ul className="divide-y divide-border">
+            {others.map((project) => (
+              <li key={project.title}>
+                <a
+                  href={project.link ?? project.github}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group flex items-start sm:items-baseline justify-between gap-4 py-4"
+                >
+                  <div className="sm:flex sm:items-baseline sm:gap-4 min-w-0">
+                    <span className="text-foreground group-hover:text-primary transition-colors whitespace-nowrap">
+                      {project.title}
+                    </span>
+                    <span className="block sm:inline text-[15px] text-muted-foreground mt-1 sm:mt-0">
+                      {project.description}
+                    </span>
+                  </div>
+                  <ArrowUpRight
+                    size={16}
+                    className="shrink-0 mt-1 sm:mt-0 text-muted-foreground group-hover:text-primary transition-colors"
+                  />
+                </a>
+              </li>
+            ))}
+          </ul>
+          <a
+            href={links.github}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={`inline-flex items-center gap-1 mt-6 text-[15px] ${linkClass}`}
+          >
+            Todo mi código en GitHub
+            <ArrowUpRight size={16} />
+          </a>
+        </Reveal>
       </div>
     </section>
   );

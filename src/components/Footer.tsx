@@ -15,7 +15,7 @@ const Footer = () => {
           
           <div className="flex items-center gap-5">
             <a 
-              href="https://github.com/juanberesiarte" 
+              href="https://github.com/beresiartejuan" 
               target="_blank" 
               rel="noopener noreferrer"
               className="text-muted-foreground hover:text-foreground transition-colors"
@@ -24,7 +24,7 @@ const Footer = () => {
               <Github size={18} />
             </a>
             <a 
-              href="https://linkedin.com/in/juanberesiarte" 
+              href="https://linkedin.com/in/beresiartejuan" 
               target="_blank" 
               rel="noopener noreferrer"
               className="text-muted-foreground hover:text-foreground transition-colors"

@@ -1,85 +1,61 @@
-
 import { Mail, MapPin, Linkedin, Github, FileText } from 'lucide-react';
-import { Button } from '@/components/ui/button';
 import Reveal from './Reveal';
 import ContactForm from './ContactForm';
+import { links } from '@/lib/links';
+
+const contactLinks = [
+  { href: `mailto:${links.email}`, icon: Mail, label: links.email, external: false },
+  { href: links.linkedin, icon: Linkedin, label: 'LinkedIn', external: true },
+  { href: links.github, icon: Github, label: 'GitHub', external: true },
+];
 
 const ContactSection = () => {
-  const handleDownloadCV = () => {
-    const link = document.createElement('a');
-    link.href = '/cv_juan_beresiarte.pdf';
-    link.download = 'cv_juan_beresiarte.pdf';
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
-  };
-
   return (
-    <section id="contact" className="py-20">
+    <section id="contact" className="py-16 md:py-20">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         <h2 className="section-heading">¡Hablemos!</h2>
 
         <Reveal>
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-24 mt-2">
-          <div className="space-y-8">
-            <p className="text-foreground/85 leading-relaxed text-lg">
-                Actualmente estoy buscando empleo como programador. Si tenés una oportunidad o querés charlar sobre tecnología, escribime.
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-14 lg:gap-24">
+            <div className="space-y-8">
+              <p className="text-foreground/85 leading-relaxed text-lg">
+                Estoy buscando empleo como desarrollador. Si tenés una oportunidad o querés charlar
+                sobre tecnología, escribime.
               </p>
 
-            <div className="space-y-4">
-              <a
-                href="mailto:juanberesiarte@gmail.com"
-                className="flex items-center gap-3 text-muted-foreground hover:text-foreground transition-colors"
-              >
-                <Mail size={18} />
-                <span className="text-sm">juanberesiarte@gmail.com</span>
-              </a>
-              <div className="flex items-center gap-3 text-muted-foreground">
-                <MapPin size={18} />
-                <span className="text-sm">Mendoza, Argentina</span>
-              </div>
-            </div>
+              <ul className="space-y-3">
+                {contactLinks.map(({ href, icon: Icon, label, external }) => (
+                  <li key={label}>
+                    <a
+                      href={href}
+                      {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+                      className="inline-flex items-center gap-3 text-foreground/80 hover:text-primary transition-colors"
+                    >
+                      <Icon size={18} className="text-muted-foreground" />
+                      <span className="text-[15px]">{label}</span>
+                    </a>
+                  </li>
+                ))}
+                <li className="flex items-center gap-3 text-foreground/80">
+                  <MapPin size={18} className="text-muted-foreground" />
+                  <span className="text-[15px]">Mendoza, Argentina</span>
+                </li>
+              </ul>
 
-            <div className="flex flex-col sm:flex-row gap-4">
-              <Button
-                onClick={handleDownloadCV}
-                variant="ghost"
-                className="flex items-center gap-2 text-sm"
+              <a
+                href={links.cv}
+                download="cv_juan_beresiarte.pdf"
+                className="secondary-button inline-flex items-center gap-2"
               >
                 <FileText size={16} />
                 Descargar CV
-              </Button>
-            </div>
-
-            <div className="flex items-center gap-4">
-              <a
-                href="https://github.com/juanberesiarte"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-muted-foreground hover:text-foreground transition-colors"
-                aria-label="GitHub"
-              >
-                <Github size={20} />
-              </a>
-              <a
-                href="https://linkedin.com/in/juanberesiarte"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-muted-foreground hover:text-foreground transition-colors"
-                aria-label="LinkedIn"
-              >
-                <Linkedin size={20} />
               </a>
             </div>
-          </div>
 
-          <div>
-            <ContactForm
-              showSubject={true}
-              formspreeKey="xyzeqker"
-            />
+            <div>
+              <ContactForm showSubject={true} formspreeKey="xyzeqker" />
+            </div>
           </div>
-        </div>
         </Reveal>
       </div>
     </section>
