@@ -10,13 +10,6 @@ interface Experience {
 
 const experienceData: Experience[] = [
   {
-    company: "HexaDevs",
-    position: "Desarrollador Fullstack",
-    period: "2025 — Presente",
-    summary: "Academia virtual de cursos: definición tecnológica inicial, rutas de contenido, login con Auth0 y optimización del rendimiento del frontend.",
-    stack: ["Astro", "Tailwind CSS", "Auth0"],
-  },
-  {
     company: "CROBF",
     position: "Cofundador",
     period: "2025 — 2026",
