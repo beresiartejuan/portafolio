@@ -24,12 +24,6 @@ const experienceData: Experience[] = [
     stack: ["JavaScript", "TypeScript", "Git"],
   },
   {
-    company: "Única",
-    position: "Desarrollador Fullstack",
-    period: "2025",
-    summary: "Sistema de gestión para una tienda de ropa que reemplazó el control manual de stock: productos, precios, etiquetas e inventario, con caché para el uso diario.",
-  },
-  {
     company: "Nexo Consultora Ambiental",
     position: "Desarrollador web · Prácticas",
     period: "2025",
