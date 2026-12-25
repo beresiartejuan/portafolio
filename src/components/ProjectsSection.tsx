@@ -57,12 +57,6 @@ const others: Project[] = [
     github: "https://github.com/beresiartejuan/colors",
   },
   {
-    title: "bunny.js",
-    description: "Librería ligera para manipulación del DOM y animaciones.",
-    link: "https://bunny-js.crobf.tech",
-    github: "https://github.com/CROBF-tech/bunny-js",
-  },
-  {
     title: "Blog personal",
     description: "Donde escribo sobre programación y desarrollo web.",
     link: links.blog,
@@ -73,12 +67,6 @@ const others: Project[] = [
     description: "Editor de texto minimalista para notas rápidas.",
     link: "https://just.beresiarte.xyz",
     github: "https://github.com/beresiartejuan/just",
-  },
-  {
-    title: "Typing Check",
-    description: "Práctica de velocidad de escritura con estadísticas.",
-    link: "https://beresiartejuan.github.io/typing-check/",
-    github: "https://github.com/beresiartejuan/typing-check",
   },
 ];
 
